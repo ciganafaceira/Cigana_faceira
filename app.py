@@ -17,7 +17,7 @@ from interpretations import build_interpretation, translate_svg_to_pt
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 IMG_DIR = BASE_DIR / "img"
-THERAPIST_PIN = os.environ.get("CIGANA_PIN", "thaina2026")
+THERAPIST_PIN = os.environ.get("CIGANA_PIN", "thayna2026")
 
 app = FastAPI(title="Mapa Astral Descomplicado", version="1.0.0")
 tf = TimezoneFinder()
@@ -62,7 +62,7 @@ class AuthRequest(BaseModel):
 def verify_pin(payload: AuthRequest) -> JSONResponse:
     if payload.pin.strip() != THERAPIST_PIN:
         raise HTTPException(status_code=401, detail="Chave de acesso incorreta.")
-    return JSONResponse({"ok": True, "therapist": "Thaina Linno"})
+    return JSONResponse({"ok": True, "therapist": "Thayná Lino"})
 
 
 @app.get("/")

@@ -47,7 +47,7 @@
       letter-spacing: 0.01em;
     }
 
-    /* Tela de acesso exclusivo da Thaina */
+    /* Tela de acesso exclusivo da Thayná */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
@@ -790,7 +790,7 @@
     <div class="auth-card">
       <img src="/img/logo4.jpeg" alt="Cigana Faceira — Terapia Holística" class="auth-logo" />
       <h1>Cigana Faceira</h1>
-      <p class="auth-sub">Estúdio Privado de Astrologia &amp; Banhos de Ervas<br />Acesso exclusivo para <strong>Thaina Linno</strong></p>
+      <p class="auth-sub">Estúdio Privado de Astrologia &amp; Banhos de Ervas<br />Acesso exclusivo para <strong>Thayná Lino</strong></p>
 
       <form id="auth-form">
         <div class="field" style="text-align:left; margin-bottom:1rem;">
@@ -816,7 +816,7 @@
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-        <span class="badge">Estúdio de Thaina Linno</span>
+        <span class="badge">Estúdio de Thayná Lino</span>
         <button type="button" class="btn-secondary btn-sm" id="btn-logout">Bloquear acesso</button>
       </div>
     </header>
@@ -892,13 +892,13 @@
     <section id="results">
       <div class="print-brand">
         <img src="/img/logo4.jpeg" alt="Cigana Faceira" class="print-logo" /><br />
-        <strong class="serif" style="font-size:1.5rem; color:#4a6b5d;">Cigana Faceira — Thaina Linno</strong><br />
+        <strong class="serif" style="font-size:1.5rem; color:#4a6b5d;">Cigana Faceira — Thayná Lino</strong><br />
         <span style="font-size:0.88rem; color:#786963;">Terapia Holística, Astrologia &amp; Banhos de Ervas</span>
       </div>
 
       <div class="card result-header">
         <div>
-          <div style="font-size:0.82rem; color:var(--gold-dark); font-weight:700;">Cigana Faceira — Thaina Linno</div>
+          <div style="font-size:0.82rem; color:var(--gold-dark); font-weight:700;">Cigana Faceira — Thayná Lino</div>
           <h2 id="res-title" style="margin: 0 0 0.2rem; font-size:1.85rem; color:var(--sage);"></h2>
           <div id="res-meta" style="color: var(--muted); font-size: 0.9rem;"></div>
           <div id="res-greeting" style="color: var(--text); font-size: 0.94rem; margin-top: 0.3rem;"></div>
@@ -974,7 +974,7 @@
           <div>
             <strong class="serif" style="font-size:1.3rem; color:var(--sage);">Quer aprofundar sua leitura ou encomendar seu kit de ervas?</strong>
             <div style="font-size:0.9rem; color:var(--muted); margin-top:0.2rem;">
-              Agende uma consulta de Baralho Cigano com a <strong>Thaina Linno (Cigana Faceira)</strong> ou peça os banhos indicados para o seu mapa.
+              Agende uma consulta de Baralho Cigano com a <strong>Thayná Lino (Cigana Faceira)</strong> ou peça os banhos indicados para o seu mapa.
             </div>
           </div>
         </div>
@@ -988,7 +988,7 @@
           <div style="display:flex; align-items:center; gap:0.75rem;">
             <img src="/img/logo1.jpeg" alt="Selo Cigana Faceira" class="therapist-seal" />
             <div>
-              <strong style="color:var(--gold-dark); font-size:1rem;">Cola da Terapeuta — Thaina Linno (Uso Interno)</strong>
+              <strong style="color:var(--gold-dark); font-size:1rem;">Cola da Terapeuta — Thayná Lino (Uso Interno)</strong>
               <div style="font-size:0.82rem; color:var(--muted);">Resumo rápido para áudio ou atendimento ao vivo (não sai no PDF da cliente).</div>
             </div>
           </div>
@@ -998,7 +998,7 @@
       </div>
 
       <footer class="print-brand" style="border-bottom:none; border-top:1px solid #d6ccbc; padding-top:0.75rem; margin-top:1rem;">
-        Cigana Faceira — Thaina Linno • Terapia Holística &amp; Banhos de Ervas
+        Cigana Faceira — Thayná Lino • Terapia Holística &amp; Banhos de Ervas
       </footer>
     </section>
   </div>
@@ -1323,7 +1323,7 @@
       }
 
       const waUrl = `https://wa.me/?text=${encodeURIComponent(data.share_text)}`;
-      const ctaText = `Olá Thaina (Cigana Faceira)! Gostaria de saber mais sobre o kit de banhos de ervas ou agendar uma consulta de Baralho Cigano para o mapa de ${data.meta.name}.`;
+      const ctaText = `Olá Thayná (Cigana Faceira)! Gostaria de saber mais sobre o kit de banhos de ervas ou agendar uma consulta de Baralho Cigano para o mapa de ${data.meta.name}.`;
       document.getElementById("btn-cta-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(ctaText)}`;
       const mailSubject = `Mapa Astral Cigana Faceira — ${data.meta.name}`;
       const mailBody = `${data.share_text}\n\nGerado em ${data.meta.birth_date} (${data.meta.birth_time} • ${data.meta.city}).`;
