@@ -1,0 +1,152 @@
+{
+  "sign_pt": {
+    "Ari": "Áries", "Aries": "Áries",
+    "Tau": "Touro", "Taurus": "Touro",
+    "Gem": "Gêmeos", "Gemini": "Gêmeos",
+    "Can": "Câncer", "Cancer": "Câncer",
+    "Leo": "Leão",
+    "Vir": "Virgem", "Virgo": "Virgem",
+    "Lib": "Libra", "Libra": "Libra",
+    "Sco": "Escorpião", "Scorpio": "Escorpião",
+    "Sag": "Sagitário", "Sagittarius": "Sagitário",
+    "Cap": "Capricórnio", "Capricorn": "Capricórnio",
+    "Aqu": "Aquário", "Aquarius": "Aquário",
+    "Pis": "Peixes", "Pisces": "Peixes"
+  },
+  "sign_traits": {
+    "Áries": {
+      "elemento": "Fogo",
+      "resumo": "direto, corajoso, impulsivo e focado em começar coisas novas",
+      "sol": "Você tende a ter energia de iniciativa, gosta de agir rápido, enfrentar desafios de frente e valorizar sua independência.",
+      "lua": "Suas emoções vêm rápido e com intensidade; você precisa de liberdade, movimento e honestidade direta para se sentir bem.",
+      "asc": "As pessoas costumam perceber você como alguém ativo, espontâneo, franco e que não foge de uma iniciativa.",
+      "estilo": "com espontaneidade, franqueza e senso de urgência"
+    },
+    "Touro": {
+      "elemento": "Terra",
+      "resumo": "prático, paciente, constante e ligado ao conforto e segurança",
+      "sol": "Você valoriza estabilidade, resultados concretos e prazeres simples da vida. Costuma ser persistente quando decide algo.",
+      "lua": "Você busca segurança emocional, previsibilidade e conforto físico; mudanças bruscas podem incomodar até você se adaptar.",
+      "asc": "Você passa uma imagem calma, confiável, pé no chão e atenta à qualidade e ao bem-estar.",
+      "estilo": "com calma, constância e foco no que é tangível"
+    },
+    "Gêmeos": {
+      "elemento": "Ar",
+      "resumo": "curioso, comunicativo, versátil e ágil mentalmente",
+      "sol": "Sua mente precisa de estímulo constante: aprender, conversar, trocar ideias e explorar assuntos variados faz parte de quem você é.",
+      "lua": "Você processa sentimentos conversando e racionalizando; tédio é um dos seus maiores inimigos emocionais.",
+      "asc": "Você parece acessível, falante, bem-humorado e sempre interessado em novidades e boas conversas.",
+      "estilo": "com curiosidade, diálogo e flexibilidade"
+    },
+    "Câncer": {
+      "elemento": "Água",
+      "resumo": "sensível, protetor, intuitivo e ligado às suas raízes",
+      "sol": "Vínculos, família, memória afetiva e cuidado com quem você ama têm um peso enorme nas suas escolhas.",
+      "lua": "Você sente tudo com profundidade e tem forte intuição; precisa de um porto seguro e de pessoas de confiança ao redor.",
+      "asc": "Você transmite acolhimento, empatia e uma certa cautela inicial até ganhar confiança.",
+      "estilo": "com sensibilidade, proteção e memória afetiva"
+    },
+    "Leão": {
+      "elemento": "Fogo",
+      "resumo": "expressivo, generoso, criativo e confiante",
+      "sol": "Você gosta de deixar sua marca, ser reconhecido pelo que faz e viver com autenticidade, calor humano e orgulho saudável.",
+      "lua": "Seu coração precisa de afeto declarado, lealdade e espaços onde você possa se expressar sem se diminuir.",
+      "asc": "Você chama atenção naturalmente pela postura segura, carisma e presença marcante.",
+      "estilo": "com criatividade, generosidade e entusiasmo"
+    },
+    "Virgem": {
+      "elemento": "Terra",
+      "resumo": "analítico, organizado, prestativo e atento aos detalhes",
+      "sol": "Você busca melhorar processos, resolver problemas práticos e ser útil de forma concreta, com olhar crítico e cuidadoso.",
+      "lua": "Você se sente seguro quando as coisas fazem sentido e estão minimamente organizadas; tende a cuidar dos outros na prática.",
+      "asc": "Você passa uma imagem discreta, observadora, competente e atenta a detalhes que outros deixam passar.",
+      "estilo": "com método, precisão e senso prático"
+    },
+    "Libra": {
+      "elemento": "Ar",
+      "resumo": "diplomático, sociável, justo e sensível à harmonia",
+      "sol": "Relacionamentos, troca justa, estética e equilíbrio entre pontos de vista são centrais na sua forma de viver.",
+      "lua": "Conflitos abertos drenam sua energia; você se sente melhor em ambientes harmoniosos e com boas parcerias.",
+      "asc": "Você costuma parecer educado, charmoso, ponderado e fácil de conviver.",
+      "estilo": "com diplomacia, senso estético e busca por equilíbrio"
+    },
+    "Escorpião": {
+      "elemento": "Água",
+      "resumo": "intenso, observador, profundo e resiliente",
+      "sol": "Você não gosta de superficialidade: prefere ir fundo nas situações, investigar verdades e se reinventar após crises.",
+      "lua": "Seus sentimentos são intensos e reservados; lealdade e confiança total são indispensáveis para você se abrir.",
+      "asc": "Você transmite mistério, firmeza e um olhar atento que percebe o que não foi dito.",
+      "estilo": "com intensidade, profundidade e determinação"
+    },
+    "Sagitário": {
+      "elemento": "Fogo",
+      "resumo": "otimista, aventureiro, curioso e amante da liberdade",
+      "sol": "Você precisa de propósito, horizontes amplos, aprendizado contínuo, viagens ou ideias que expandam sua visão de mundo.",
+      "lua": "Seu bem-estar depende de espaço, bom humor e esperança no futuro; sentir-se preso te sufoca.",
+      "asc": "Você passa uma imagem leve, entusiasmada, sincera e aberta ao mundo.",
+      "estilo": "com otimismo, franqueza e visão ampla"
+    },
+    "Capricórnio": {
+      "elemento": "Terra",
+      "resumo": "responsável, estratégico, ambicioso e realista",
+      "sol": "Você leva compromissos a sério, pensa no longo prazo e constrói conquistas passo a passo, com disciplina.",
+      "lua": "Você tende a controlar ou racionalizar emoções e demonstra cuidado assumindo responsabilidades e resolvendo problemas.",
+      "asc": "Você transmite seriedade, maturidade, foco e postura profissional logo no primeiro contato.",
+      "estilo": "com disciplina, estratégia e foco em resultados"
+    },
+    "Aquário": {
+      "elemento": "Ar",
+      "resumo": "original, independente, racional e voltado ao futuro",
+      "sol": "Você valoriza autenticidade, liberdade de pensamento, ideias inovadoras e causas ou grupos com propósito.",
+      "lua": "Você precisa de espaço pessoal e respeito às suas excentricidades; analisa emoções com certa distância.",
+      "asc": "Você parece criativo, diferente do padrão, curioso e difícil de rotular.",
+      "estilo": "com originalidade, independência e visão coletiva"
+    },
+    "Peixes": {
+      "elemento": "Água",
+      "resumo": "empático, imaginativo, sensível e adaptável",
+      "sol": "Você capta o clima dos ambientes com facilidade, tem forte imaginação e se conecta bem com arte, empatia e sentido humano.",
+      "lua": "Sua sensibilidade é altíssima; você absorve emoções alheias e precisa de momentos de silêncio e descanso para recarregar.",
+      "asc": "Você passa uma imagem gentil, receptiva, sonhadora e acolhedora.",
+      "estilo": "com empatia, intuição e criatividade"
+    }
+  },
+  "house_meanings": {
+    "First House": { "num": "1", "tema": "Identidade e Aparência", "desc": "como você se apresenta ao mundo e inicia projetos" },
+    "Second House": { "num": "2", "tema": "Dinheiro e Valores", "desc": "recursos financeiros, talentos práticos e segurança material" },
+    "Third House": { "num": "3", "tema": "Comunicação e Rotina", "desc": "estudos, trocas diárias, irmãos, vizinhança e deslocamentos" },
+    "Fourth House": { "num": "4", "tema": "Lar e Raízes", "desc": "família, vida privada, origens e base emocional" },
+    "Fifth House": { "num": "5", "tema": "Criatividade e Prazer", "desc": "hobbies, romances, autoexpressão, filhos e diversão" },
+    "Sixth House": { "num": "6", "tema": "Trabalho e Saúde", "desc": "rotina diária, hábitos, organização, serviço e bem-estar físico" },
+    "Seventh House": { "num": "7", "tema": "Parcerias e Relacionamentos", "desc": "casamento, sócios, contratos e relações um-a-um" },
+    "Eighth House": { "num": "8", "tema": "Transformações e Recursos Compartilhados", "desc": "mudanças profundas, finanças em conjunto, psicologia e intimidade" },
+    "Ninth House": { "num": "9", "tema": "Expansão e Filosofia", "desc": "ensino superior, viagens longas, crenças e visão de mundo" },
+    "Tenth House": { "num": "10", "tema": "Carreira e Reputação", "desc": "profissão, objetivos públicos, ambições e legado" },
+    "Eleventh House": { "num": "11", "tema": "Amigos e Projetos Futuros", "desc": "grupos, redes de contatos, causas coletivas e planos de longo prazo" },
+    "Twelfth House": { "num": "12", "tema": "Mundo Interior e Bastidores", "desc": "inconsciente, introspecção, descanso, sonhos e encerramentos" }
+  },
+  "planet_info": {
+    "Sun": { "nome": "Sol", "papel": "Essência e Identidade", "pergunta": "Quem você é no centro e o que te dá vitalidade." },
+    "Moon": { "nome": "Lua", "papel": "Emoções e Instinto", "pergunta": "O que você sente por dentro e precisa para se sentir seguro." },
+    "Mercury": { "nome": "Mercúrio", "papel": "Mente e Comunicação", "pergunta": "Como você pensa, aprende, argumenta e se expressa." },
+    "Venus": { "nome": "Vênus", "papel": "Afeto, Gostos e Relações", "pergunta": "O que você valoriza, ama e como busca prazer e harmonia." },
+    "Mars": { "nome": "Marte", "papel": "Ação e Energia", "pergunta": "Como você age, toma iniciativa, compete e lida com frustrações." },
+    "Jupiter": { "nome": "Júpiter", "papel": "Expansão e Oportunidades", "pergunta": "Onde você tende a crescer, ter otimismo e ampliar horizontes." },
+    "Saturn": { "nome": "Saturno", "papel": "Disciplina e Maturidade", "pergunta": "Onde você precisa de estrutura, paciência e responsabilidade." },
+    "Uranus": { "nome": "Urano", "papel": "Inovação e Liberdade", "pergunta": "Onde você busca independência, mudança e originalidade." },
+    "Neptune": { "nome": "Netuno", "papel": "Imaginação e Sensibilidade", "pergunta": "Onde atuam sua intuição, idealismo e criatividade sutil." },
+    "Pluto": { "nome": "Plutão", "papel": "Transformação e Poder Pessoal", "pergunta": "Onde você passa por mudanças profundas e regeneração." }
+  },
+  "aspect_pt": {
+    "conjunction": { "nome": "Conjunção", "natureza": "Fusão de energias", "cor": "neutral", "explicacao": "Essas duas áreas atuam juntas e com muita força; uma ativa a outra diretamente." },
+    "trine": { "nome": "Trígono", "natureza": "Fluxo fácil / Talento natural", "cor": "positive", "explicacao": "Existe sintonia natural entre esses dois pontos — tudo flui com menos esforço." },
+    "sextile": { "nome": "Sextil", "natureza": "Oportunidade / Facilidade", "cor": "positive", "explicacao": "Uma combinação favorável que traz boas oportunidades quando você decide agir." },
+    "square": { "nome": "Quadratura", "natureza": "Desafio / Atrito construtivo", "cor": "challenge", "explicacao": "Gera uma tensão interna que pede ajuste e ação, mas costuma ser um grande motor de crescimento." },
+    "opposition": { "nome": "Oposição", "natureza": "Polaridade / Busca de equilíbrio", "cor": "challenge", "explicacao": "Dois lados que puxam em direções opostas e pedem equilíbrio, diálogo ou meio-termo." }
+  },
+  "point_name_pt": {
+    "Sun": "Sol", "Moon": "Lua", "Mercury": "Mercúrio", "Venus": "Vênus", "Mars": "Marte",
+    "Jupiter": "Júpiter", "Saturn": "Saturno", "Uranus": "Urano", "Neptune": "Netuno", "Pluto": "Plutão",
+    "Chiron": "Quíron", "True_North_Lunar_Node": "Nodo Norte", "Ascendant": "Ascendente", "Medium_Coeli": "Meio do Céu"
+  }
+}

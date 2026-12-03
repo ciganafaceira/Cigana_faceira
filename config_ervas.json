@@ -1,0 +1,65 @@
+{
+  "pesos_elementos": {
+    "Sun": 3,
+    "Moon": 3,
+    "Ascendant": 3,
+    "Mercury": 2,
+    "Venus": 2,
+    "Mars": 2,
+    "Jupiter": 1,
+    "Saturn": 1,
+    "Uranus": 1,
+    "Neptune": 1,
+    "Pluto": 1
+  },
+  "regras": [
+    {
+      "id": "excesso_fogo_marte",
+      "gatilho": "Excesso de Fogo (>= 40%) ou Marte em aspecto tenso com Sol/Lua",
+      "diagnostico": "Agitação mental, impulsividade e desgaste energético por excesso de ritmo.",
+      "indicacao": "Banho Calmante e Refrescante",
+      "ervas": ["Camomila", "Erva-Cidreira", "Lavanda", "Pétalas de Rosa Branca"],
+      "preparo": "Ferva 1,5 litro de água, desligue o fogo, adicione as ervas e abafe por 15 minutos. Coe e despeje do pescoço para baixo após o banho higiênico, respirando fundo."
+    },
+    {
+      "id": "falta_fogo_saturno",
+      "gatilho": "Falta de Fogo (<= 10%) ou Saturno em aspecto tenso com Sol/Ascendente",
+      "diagnostico": "Baixa vitalidade, desânimo ou bloqueio de iniciativa e confiança.",
+      "indicacao": "Banho de Vitalidade e Abertura",
+      "ervas": ["Alecrim", "Canela em pau", "Manjericão", "Casca de Laranja"],
+      "preparo": "Ferva a canela em pau e a casca de laranja por 5 minutos, desligue o fogo e acrescente o alecrim e o manjericão. Abafe por 10 minutos, coe e jogue do pescoço para baixo."
+    },
+    {
+      "id": "excesso_agua_netuno_lua",
+      "gatilho": "Excesso de Água (>= 40%) ou Netuno/Lua em aspectos tensos",
+      "diagnostico": "Absorção energética excessiva, hipersensibilidade e oscilação emocional.",
+      "indicacao": "Banho de Limpeza e Proteção Áurica",
+      "ervas": ["Arruda", "Guiné", "Sal Grosso (do pescoço para baixo)", "Boldo (para equilíbrio)"],
+      "preparo": "Prepare primeiro a infusão de Arruda, Guiné e Sal Grosso e jogue do pescoço para baixo. Em seguida, finalize com o banho de Boldo macerado em água morna para reequilibrar o campo."
+    },
+    {
+      "id": "falta_terra",
+      "gatilho": "Falta de Terra (<= 10%)",
+      "diagnostico": "Dispersão, excesso de ideias sem execução e dificuldade de aterramento e materialização financeira.",
+      "indicacao": "Banho de Aterramento e Prosperidade",
+      "ervas": ["Louro", "Cravo-da-Índia", "Sálvia", "Folha de Manga"],
+      "preparo": "Ferva o cravo-da-índia e as folhas de louro por 3 minutos, desligue e adicione sálvia e folha de manga. Abafe por 15 minutos, coe e banhe-se do pescoço para baixo mentalizando firmeza e clareza prática."
+    },
+    {
+      "id": "venus_casa7_tenso",
+      "gatilho": "Aspectos tensos envolvendo Vênus ou planetas na Casa 7",
+      "diagnostico": "Bloqueios afetivos, cobranças internas ou desafios recorrentes nos relacionamentos.",
+      "indicacao": "Banho de Amor-Próprio e Magnetismo",
+      "ervas": ["Hibisco", "Pétalas de Rosa Vermelha ou Rosa", "Jasmim", "Mel"],
+      "preparo": "Aqueça 1,5 litro de água sem ferver demais, adicione o hibisco, o jasmim, as pétalas de rosa e 1 colher de mel. Abafe por 10 minutos, coe e jogue do pescoço para baixo."
+    }
+  ],
+  "fallback_equilibrio": {
+    "id": "equilibrio_geral",
+    "gatilho": "Mapa com distribuição harmônica entre os elementos",
+    "diagnostico": "Boa distribuição energética geral; foco em manutenção da clareza mental e proteção cotidiana.",
+    "indicacao": "Banho de Manutenção e Clareza (Ervas Suaves)",
+    "ervas": ["Alecrim", "Lavanda", "Folha de Louro"],
+    "preparo": "Infusão simples em 1,5 litro de água morna por 10 minutos, coada e aplicada do pescoço para baixo."
+  }
+}
