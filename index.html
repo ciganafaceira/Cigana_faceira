@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cigana Faceira — Estúdio Holístico &amp; Mapa Astral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --bg-warm: #f4ede2;
+      --surface: #ffffff;
+      --surface-soft: #faf6ef;
+      --border: #e6dac6;
+      --text: #3a2e2c;
+      --muted: #786963;
+      --gold: #b48a44;
+      --gold-dark: #8f6a2b;
+      --gold-soft: rgba(180, 138, 68, 0.12);
+      --sage: #4a6b5d;
+      --sage-hover: #3b574b;
+      --sage-soft: rgba(74, 107, 93, 0.11);
+      --lavender: #846995;
+      --positive: #3f7d58;
+      --challenge: #c26a3d;
+      --neutral: #587b9c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(180, 138, 68, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(74, 107, 93, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Tela de acesso exclusivo da Thayná */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.2rem 2rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(72, 54, 38, 0.08);
+    }
+
+    .auth-logo {
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 3px;
+      background: #fff;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(180, 138, 68, 0.18);
+    }
+
+    .auth-card h1 {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+      color: var(--sage);
+    }
+
+    .auth-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0 0 1.4rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: none;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(180, 138, 68, 0.15);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      color: var(--sage);
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 0.86rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.65rem;
+      box-shadow: 0 10px 30px rgba(72, 54, 38, 0.05);
+    }
+
+    .form-intro {
+      margin: 0 0 1.15rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      position: relative;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #5c4b46;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px var(--sage-soft);
+      background: #fff;
+    }
+
+    input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      cursor: pointer;
+    }
+
+    .checkbox-inline input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: var(--sage);
+      cursor: pointer;
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 4px;
+      max-height: 240px;
+      overflow-y: auto;
+      box-shadow: 0 14px 28px rgba(72, 54, 38, 0.14);
+      display: none;
+    }
+
+    .autocomplete-item {
+      padding: 0.65rem 0.9rem;
+      cursor: pointer;
+      border-bottom: 1px solid #f2ebe0;
+      font-size: 0.9rem;
+    }
+
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover { background: var(--surface-soft); }
+    .autocomplete-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .selected-city-pill {
+      font-size: 0.78rem;
+      color: var(--positive);
+      font-weight: 600;
+      margin-top: 0.2rem;
+      min-height: 1.1rem;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 1.35rem;
+    }
+
+    button, .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+    }
+
+    button:active, .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(74, 107, 93, 0.22);
+    }
+    .btn-primary:hover { background: var(--sage-hover); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #efe6d8; }
+
+    .btn-whatsapp {
+      background: #2e8b57;
+      color: #ffffff;
+    }
+    .btn-whatsapp:hover { background: #247045; }
+
+    .btn-email {
+      background: #6c5b7b;
+      color: #ffffff;
+    }
+    .btn-email:hover { background: #564763; }
+
+    .btn-pdf {
+      background: var(--gold);
+      color: #ffffff;
+    }
+    .btn-pdf:hover { background: var(--gold-dark); }
+
+    .btn-sm {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    .error-box {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: rgba(194, 106, 61, 0.1);
+      border: 1px solid rgba(194, 106, 61, 0.35);
+      color: #9a4419;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .notice-banner {
+      background: var(--gold-soft);
+      border: 1px solid rgba(180, 138, 68, 0.4);
+      color: #70501b;
+      padding: 0.95rem 1.15rem;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    #results {
+      display: none;
+      margin-top: 1.75rem;
+      gap: 1.5rem;
+      flex-direction: column;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .mandala-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .svg-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: zoom-in;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .svg-wrapper:hover {
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+
+    .svg-wrapper svg {
+      width: 100%;
+      height: auto;
+      max-width: 560px;
+      display: block;
+    }
+
+    .legend-note {
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .pillars-grid {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .pillar-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-dark);
+    }
+
+    .pillar-meta {
+      font-size: 0.8rem;
+      color: var(--sage);
+      font-weight: 700;
+      background: var(--sage-soft);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .section-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.55rem;
+      color: var(--sage);
+    }
+
+    .section-sub {
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .element-box {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+      border: 1px solid var(--border);
+    }
+
+    .bar-bg {
+      height: 8px;
+      background: #e9dfd1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.45rem 0;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .planets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .planet-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+    }
+
+    .planet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+    }
+
+    .planet-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .planet-pos {
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .planet-role {
+      font-size: 0.82rem;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    .aspects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .aspect-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+      border-left: 4px solid var(--neutral);
+    }
+    .aspect-card.positive { border-left-color: var(--positive); }
+    .aspect-card.challenge { border-left-color: var(--challenge); }
+
+    .herbs-grid, .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .forecast-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f8f2e7 100%);
+      border: 1px solid rgba(180, 138, 68, 0.42);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .forecast-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.32rem;
+      color: var(--gold-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .herb-card {
+      background: #f5f9f6;
+      border: 1px solid rgba(74, 107, 93, 0.32);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .herb-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--sage);
+      margin-bottom: 0.3rem;
+    }
+
+    .herb-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.6rem 0;
+    }
+
+    .herb-tag {
+      font-size: 0.8rem;
+      background: rgba(74, 107, 93, 0.12);
+      color: var(--sage);
+      border: 1px solid rgba(74, 107, 93, 0.28);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #fffdf9 0%, #f5ecdc 100%);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: 0 10px 28px rgba(180, 138, 68, 0.1);
+    }
+
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 1 1 320px;
+    }
+
+    .cta-img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .therapist-card {
+      background: #fffcf6;
+      border: 1px dashed var(--gold);
+      border-radius: 18px;
+      padding: 1.35rem;
+    }
+
+    .therapist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .therapist-seal {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+    }
+
+    .print-brand {
+      display: none;
+    }
+
+    .svg-tooltip {
+      position: fixed;
+      z-index: 250;
+      pointer-events: none;
+      background: rgba(58, 46, 44, 0.96);
+      color: #fbf8f3;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      max-width: 300px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      display: none;
+    }
+
+    .svg-tooltip strong {
+      color: #f4d28b;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(45, 36, 32, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-stage {
+      flex: 1;
+      overflow: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal-stage svg {
+      width: 100%;
+      max-width: 1050px;
+      height: auto;
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--sage);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      display: none;
+      z-index: 300;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1f2937 !important;
+      }
+      .topbar, #form-card, .action-bar, .no-print, .toast, #auth-screen {
+        display: none !important;
+      }
+      .container {
+        display: block !important;
+        max-width: 100%;
+        padding: 0;
+      }
+      .print-brand {
+        display: block !important;
+        text-align: center;
+        border-bottom: 2px solid #b48a44;
+        padding-bottom: 0.85rem;
+        margin-bottom: 1rem;
+      }
+      .print-logo {
+        width: 88px;
+        height: 88px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #b48a44;
+        margin-bottom: 0.35rem;
+      }
+      .card, .pillar-card, .planet-card, .element-box, .aspect-card, .herb-card, .forecast-card, .cta-box {
+        background: #ffffff !important;
+        color: #1f2937 !important;
+        border: 1px solid #d6ccbc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Acesso exclusivo da terapeuta -->
+  <div class="auth-wrapper" id="auth-screen">
+    <div class="auth-card">
+      <img src="./img/logo4.jpeg" alt="Cigana Faceira — Terapia Holística" class="auth-logo" />
+      <h1>Cigana Faceira</h1>
+      <p class="auth-sub">Estúdio Privado de Astrologia &amp; Banhos de Ervas<br />Acesso exclusivo para <strong>Thayná Lino</strong></p>
+
+      <form id="auth-form">
+        <div class="field" style="text-align:left; margin-bottom:1rem;">
+          <label for="pin-input">Chave de acesso da terapeuta</label>
+          <input type="password" id="pin-input" placeholder="Digite sua chave de acesso" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+          Entrar no Estúdio
+        </button>
+        <div class="error-box" id="auth-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Estúdio principal -->
+  <div class="container" id="studio-app">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="./img/logo4.jpeg" alt="Logo Cigana Faceira" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">Cigana Faceira</h1>
+          <div class="brand-tag">Terapia Holística • Saberes, Mapa Astral &amp; Banhos de Ervas</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+        <span class="badge">Estúdio de Thayná Lino</span>
+        <button type="button" class="btn-secondary btn-sm" id="btn-logout">Bloquear acesso</button>
+      </div>
+    </header>
+
+    <section class="card" id="form-card">
+      <h2 class="section-title" style="margin-bottom:0.2rem;">Gerar Mapa Personalizado para Cliente</h2>
+      <p class="form-intro">
+        Preencha os dados de nascimento da consulente para gerar a mandala em português, a leitura acolhedora e a prescrição de banhos de ervas.
+      </p>
+
+      <form id="chart-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Nome da cliente</label>
+            <input type="text" id="name" placeholder="Digite o nome completo" required />
+          </div>
+
+          <div class="field">
+            <label for="genero">Gênero (concordância do texto)</label>
+            <select id="genero">
+              <option value="F">Feminino (nascida)</option>
+              <option value="M">Masculino (nascido)</option>
+              <option value="N">Neutro (pessoa nascida)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="birth_date">Data de nascimento</label>
+            <input type="date" id="birth_date" required />
+          </div>
+
+          <div class="field">
+            <label for="birth_time">Hora de nascimento</label>
+            <input type="time" id="birth_time" required />
+            <label class="checkbox-inline">
+              <input type="checkbox" id="hora_desconhecida" />
+              Não sabe a hora exata (calcular para 12:00)
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="tipo_mapa">Modalidade do relatório</label>
+            <select id="tipo_mapa">
+              <option value="completo">Completo (Mapa + Aspectos + Banhos)</option>
+              <option value="mini">Mini (Sol, Lua, Ascendente + 1 Banho)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="city_search">Cidade de nascimento</label>
+            <input
+              type="text"
+              id="city_search"
+              placeholder="Digite a cidade de nascimento"
+              autocomplete="off"
+              required
+            />
+            <div class="autocomplete-list" id="city_results"></div>
+            <div class="selected-city-pill" id="selected_city_info"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submit-btn">
+            Gerar Mapa Personalizado
+          </button>
+        </div>
+
+        <div class="error-box" id="error-box"></div>
+      </form>
+    </section>
+
+    <section id="results">
+      <div class="print-brand">
+        <img src="./img/logo4.jpeg" alt="Cigana Faceira" class="print-logo" /><br />
+        <strong class="serif" style="font-size:1.5rem; color:#4a6b5d;">Cigana Faceira — Thayná Lino</strong><br />
+        <span style="font-size:0.88rem; color:#786963;">Terapia Holística, Astrologia &amp; Banhos de Ervas</span>
+      </div>
+
+      <div class="card result-header">
+        <div>
+          <div style="font-size:0.82rem; color:var(--gold-dark); font-weight:700;">Cigana Faceira — Thayná Lino</div>
+          <h2 id="res-title" style="margin: 0 0 0.2rem; font-size:1.85rem; color:var(--sage);"></h2>
+          <div id="res-meta" style="color: var(--muted); font-size: 0.9rem;"></div>
+          <div id="res-greeting" style="color: var(--text); font-size: 0.94rem; margin-top: 0.3rem;"></div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="btn-pdf" id="btn-pdf">Exportar PDF</button>
+          <button type="button" class="btn-secondary" id="btn-svg">Baixar SVG</button>
+          <a class="btn btn-whatsapp" id="btn-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn btn-email" id="btn-email">E-mail</a>
+          <button type="button" class="btn-secondary" id="btn-copy">Copiar resumo</button>
+        </div>
+      </div>
+
+      <div class="notice-banner" id="unknown-time-banner"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="mandala-header">
+            <div>
+              <h3 class="section-title">A Mandala do Céu</h3>
+              <p class="section-sub" style="margin-bottom:0;">Passe o cursor sobre os planetas/casas ou clique para ampliar.</p>
+            </div>
+            <button type="button" class="btn-secondary btn-sm no-print" id="btn-expand-svg">
+              Ampliar mandala
+            </button>
+          </div>
+          <div class="svg-wrapper" id="svg-container" title="Clique para ampliar a mandala"></div>
+          <div class="legend-note">
+            <strong>Como ler a mandala:</strong> o anel externo mostra os 12 signos; as fatias numeradas de 1 a 12 representam áreas da vida (trabalho, família, relações etc.); os ícones são os planetas; e as linhas no centro mostram como essas energias conversam entre si.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Os 4 Pilares Principais</h3>
+          <p class="section-sub">A essência do mapa explicada de forma simples e acolhedora.</p>
+          <div class="pillars-grid" id="pillars-container"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">Equilíbrio dos 4 Elementos</h3>
+        <p class="section-sub" id="elements-summary"></p>
+        <div class="elements-grid" id="elements-container"></div>
+      </div>
+
+      <div class="card" id="planets-card">
+        <h3 class="section-title">Planetas e Áreas da Vida</h3>
+        <p class="section-sub">Cada planeta representa um traço de comportamento; a Casa mostra em qual assunto da vida ele mais aparece.</p>
+        <div class="planets-grid" id="planets-container"></div>
+      </div>
+
+      <div class="card" id="aspects-card">
+        <h3 class="section-title">Principais Conexões (Aspectos)</h3>
+        <p class="section-sub">Como os seus traços internos colaboram ou pedem equilíbrio entre si.</p>
+        <div class="aspects-grid" id="aspects-container"></div>
+      </div>
+
+      <div class="card" id="forecast-2027-card">
+        <h3 class="section-title">Previsões para 2027</h3>
+        <p class="section-sub" id="forecast-2027-sub"></p>
+        <div class="forecast-grid" id="forecast-2027-container"></div>
+      </div>
+
+      <div class="card" id="herbs-card">
+        <h3 class="section-title">Prescrição Energética — Banhos de Ervas</h3>
+        <p class="section-sub">Recomendações preparadas a partir do equilíbrio energético e dos aspectos do mapa.</p>
+        <div class="herbs-grid" id="herbs-container"></div>
+      </div>
+
+      <div class="cta-box" id="cta-box">
+        <div class="cta-left">
+          <img src="./img/Livro_cigana.jpeg" alt="Saberes & Magia — Cigana Faceira" class="cta-img" />
+          <div>
+            <strong class="serif" style="font-size:1.3rem; color:var(--sage);">Quer aprofundar sua leitura ou encomendar seu kit de ervas?</strong>
+            <div style="font-size:0.9rem; color:var(--muted); margin-top:0.2rem;">
+              Agende uma consulta de Baralho Cigano com a <strong>Thayná Lino (Cigana Faceira)</strong> ou peça os banhos indicados para o seu mapa.
+            </div>
+          </div>
+        </div>
+        <a class="btn btn-whatsapp" id="btn-cta-whatsapp" target="_blank" rel="noopener noreferrer">
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <div class="therapist-card no-print" id="therapist-card" style="display:none;">
+        <div class="therapist-header">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <img src="./img/logo1.jpeg" alt="Selo Cigana Faceira" class="therapist-seal" />
+            <div>
+              <strong style="color:var(--gold-dark); font-size:1rem;">Cola da Terapeuta — Thayná Lino (Uso Interno)</strong>
+              <div style="font-size:0.82rem; color:var(--muted);">Resumo rápido para áudio ou atendimento ao vivo (não sai no PDF da cliente).</div>
+            </div>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="btn-copy-therapist">Copiar cola</button>
+        </div>
+        <ul id="therapist-list" style="margin:0; padding-left:1.2rem; font-size:0.92rem;"></ul>
+      </div>
+
+      <footer class="print-brand" style="border-bottom:none; border-top:1px solid #d6ccbc; padding-top:0.75rem; margin-top:1rem;">
+        Cigana Faceira — Thayná Lino • Terapia Holística &amp; Banhos de Ervas
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copiado!</div>
+  <div class="svg-tooltip" id="svg-tooltip"></div>
+
+  <div class="modal-backdrop no-print" id="svg-modal" role="dialog" aria-modal="true" aria-label="Mandala Ampliada">
+    <div class="modal-toolbar">
+      <strong class="serif" id="modal-title" style="font-size: 1.25rem; color:var(--sage);">Mandala do Céu</strong>
+      <div class="modal-controls">
+        <button type="button" class="btn-secondary btn-sm" id="zoom-out">− Zoom</button>
+        <span id="zoom-label" style="font-size:0.85rem; min-width:48px; text-align:center;">100%</span>
+        <button type="button" class="btn-secondary btn-sm" id="zoom-in">+ Zoom</button>
+        <button type="button" class="btn-secondary btn-sm" id="zoom-reset">100%</button>
+        <button type="button" class="btn-primary btn-sm" id="modal-close">Fechar (ESC)</button>
+      </div>
+    </div>
+    <div class="modal-stage" id="modal-stage"></div>
+  </div>
+
+  <script src="./js/astronomy.browser.min.js"></script>
+  <script src="./js/astrology.js"></script>
+  <script src="./js/mandala.js"></script>
+  <script src="./js/interpretations.js"></script>
+  <script>
+    const PIN_HASH = "72c4773495af27c365688c1afe9fdaa58ab3cf53915069bda668d01c34f5f325";
+
+    async function verifyPin(pin) {
+      const clean = (pin || "").trim();
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(clean);
+        const buf = await crypto.subtle.digest("SHA-256", data);
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        return hex === PIN_HASH;
+      }
+      return clean === "thayna2026";
+    }
+
+    const FALLBACK_CITIES = [
+      { name: "Uruguaiana", admin1: "Rio Grande do Sul", country: "Brasil", country_code: "BR", lat: -29.7547, lng: -57.0883, tz: "America/Sao_Paulo" },
+      { name: "Porto Alegre", admin1: "Rio Grande do Sul", country: "Brasil", country_code: "BR", lat: -30.0346, lng: -51.2177, tz: "America/Sao_Paulo" },
+      { name: "São Paulo", admin1: "São Paulo", country: "Brasil", country_code: "BR", lat: -23.5505, lng: -46.6333, tz: "America/Sao_Paulo" },
+      { name: "Rio de Janeiro", admin1: "Rio de Janeiro", country: "Brasil", country_code: "BR", lat: -22.9068, lng: -43.1729, tz: "America/Sao_Paulo" },
+      { name: "Brasília", admin1: "Distrito Federal", country: "Brasil", country_code: "BR", lat: -15.7975, lng: -47.8919, tz: "America/Sao_Paulo" },
+      { name: "Belo Horizonte", admin1: "Minas Gerais", country: "Brasil", country_code: "BR", lat: -19.9167, lng: -43.9345, tz: "America/Sao_Paulo" },
+      { name: "Curitiba", admin1: "Paraná", country: "Brasil", country_code: "BR", lat: -25.4284, lng: -49.2733, tz: "America/Sao_Paulo" },
+      { name: "Florianópolis", admin1: "Santa Catarina", country: "Brasil", country_code: "BR", lat: -27.5954, lng: -48.5480, tz: "America/Sao_Paulo" },
+      { name: "Salvador", admin1: "Bahia", country: "Brasil", country_code: "BR", lat: -12.9714, lng: -38.5014, tz: "America/Bahia" },
+      { name: "Fortaleza", admin1: "Ceará", country: "Brasil", country_code: "BR", lat: -3.7319, lng: -38.5267, tz: "America/Fortaleza" },
+      { name: "Recife", admin1: "Pernambuco", country: "Brasil", country_code: "BR", lat: -8.0476, lng: -34.8770, tz: "America/Recife" },
+      { name: "Manaus", admin1: "Amazonas", country: "Brasil", country_code: "BR", lat: -3.1190, lng: -60.0217, tz: "America/Manaus" },
+      { name: "Lisboa", admin1: "Lisboa", country: "Portugal", country_code: "PT", lat: 38.7223, lng: -9.1393, tz: "Europe/Lisbon" },
+      { name: "Buenos Aires", admin1: "Buenos Aires", country: "Argentina", country_code: "AR", lat: -34.6037, lng: -58.3816, tz: "America/Argentina/Buenos_Aires" }
+    ];
+
+    async function searchCities(query) {
+      const q = query.trim();
+      let results = [];
+      try {
+        const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=pt&format=json`);
+        if (resp.ok) {
+          const data = await resp.json();
+          results = (data.results || []).map((item) => ({
+            name: item.name || "",
+            admin1: item.admin1 || "",
+            country: item.country || "",
+            country_code: item.country_code || "",
+            lat: Number(item.latitude.toFixed(4)),
+            lng: Number(item.longitude.toFixed(4)),
+            tz: item.timezone || "America/Sao_Paulo"
+          }));
+        }
+      } catch {}
+      if (results.length === 0) {
+        const qLower = q.toLowerCase();
+        results = FALLBACK_CITIES.filter((c) => c.name.toLowerCase().includes(qLower) || c.admin1.toLowerCase().includes(qLower)).slice(0, 6);
+      }
+      return results;
+    }
+
+    const authScreen = document.getElementById("auth-screen");
+    const studioApp = document.getElementById("studio-app");
+    const authForm = document.getElementById("auth-form");
+    const authError = document.getElementById("auth-error");
+
+    function unlockStudio() {
+      authScreen.style.display = "none";
+      studioApp.style.display = "block";
+    }
+
+    function lockStudio() {
+      sessionStorage.removeItem("cigana_auth");
+      studioApp.style.display = "none";
+      authScreen.style.display = "flex";
+      document.getElementById("pin-input").value = "";
+    }
+
+    if (sessionStorage.getItem("cigana_auth") === "ok") {
+      unlockStudio();
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.style.display = "none";
+      const pin = document.getElementById("pin-input").value;
+      const ok = await verifyPin(pin);
+      if (!ok) {
+        authError.textContent = "Chave de acesso incorreta.";
+        authError.style.display = "block";
+        return;
+      }
+      sessionStorage.setItem("cigana_auth", "ok");
+      unlockStudio();
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", lockStudio);
+
+    const cityInput = document.getElementById("city_search");
+    const cityResults = document.getElementById("city_results");
+    const selectedCityInfo = document.getElementById("selected_city_info");
+    const form = document.getElementById("chart-form");
+    const errorBox = document.getElementById("error-box");
+    const submitBtn = document.getElementById("submit-btn");
+    const resultsSection = document.getElementById("results");
+
+    let selectedLocation = null;
+    let searchTimeout = null;
+    let currentSvg = "";
+    let currentChartData = null;
+    let currentShareText = "";
+    let currentTherapistMarkdown = "";
+    let currentFileName = "mapa_astral.svg";
+    let modalZoom = 1;
+
+    const horaDesconhecidaCheckbox = document.getElementById("hora_desconhecida");
+    const birthTimeInput = document.getElementById("birth_time");
+
+    horaDesconhecidaCheckbox.addEventListener("change", () => {
+      birthTimeInput.disabled = horaDesconhecidaCheckbox.checked;
+      birthTimeInput.required = !horaDesconhecidaCheckbox.checked;
+      if (horaDesconhecidaCheckbox.checked) {
+        birthTimeInput.value = "12:00";
+      }
+    });
+
+    const svgTooltip = document.getElementById("svg-tooltip");
+    const svgModal = document.getElementById("svg-modal");
+    const modalStage = document.getElementById("modal-stage");
+    const zoomLabel = document.getElementById("zoom-label");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }
+
+    function setSelectedLocation(loc) {
+      selectedLocation = loc;
+      cityInput.value = `${loc.name}${loc.admin1 ? ", " + loc.admin1 : ""} - ${loc.country}`;
+      selectedCityInfo.textContent = `Selecionado: ${loc.name} (${loc.lat}, ${loc.lng} • ${loc.tz})`;
+      cityResults.style.display = "none";
+    }
+
+    cityInput.addEventListener("input", () => {
+      selectedLocation = null;
+      selectedCityInfo.textContent = "";
+      const q = cityInput.value.trim();
+      if (q.length < 2) {
+        cityResults.style.display = "none";
+        return;
+      }
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(async () => {
+        try {
+          const results = await searchCities(q);
+          cityResults.innerHTML = "";
+          if (!results || results.length === 0) {
+            cityResults.innerHTML = `<div class="autocomplete-item">Nenhuma cidade encontrada. Tente outro nome.</div>`;
+          } else {
+            results.forEach((loc) => {
+              const div = document.createElement("div");
+              div.className = "autocomplete-item";
+              div.innerHTML = `
+                <div><strong>${loc.name}</strong>${loc.admin1 ? ", " + loc.admin1 : ""}</div>
+                <div class="autocomplete-sub">${loc.country} • Fuso: ${loc.tz}</div>
+              `;
+              div.addEventListener("click", () => setSelectedLocation(loc));
+              cityResults.appendChild(div);
+            });
+          }
+          cityResults.style.display = "block";
+        } catch {
+          cityResults.style.display = "none";
+        }
+      }, 280);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!cityInput.contains(e.target) && !cityResults.contains(e.target)) {
+        cityResults.style.display = "none";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+
+      if (!selectedLocation) {
+        const q = cityInput.value.trim();
+        if (q.length >= 2) {
+          const results = await searchCities(q);
+          if (results && results.length > 0) {
+            setSelectedLocation(results[0]);
+          }
+        }
+      }
+
+      if (!selectedLocation) {
+        errorBox.textContent = "Selecione uma cidade da lista de sugestões para obtermos as coordenadas e o fuso horário corretos.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Calculando mapa...";
+
+      try {
+        const params = {
+          name: document.getElementById("name").value.trim(),
+          birth_date: document.getElementById("birth_date").value,
+          birth_time: horaDesconhecidaCheckbox.checked ? "12:00" : birthTimeInput.value,
+          hora_desconhecida: horaDesconhecidaCheckbox.checked,
+          genero: document.getElementById("genero").value,
+          tipo_mapa: document.getElementById("tipo_mapa").value,
+          city: selectedLocation.name,
+          nation: selectedLocation.country_code || "BR",
+          lat: selectedLocation.lat,
+          lng: selectedLocation.lng,
+          tz_str: selectedLocation.tz,
+        };
+        const chart = CiganaAstrology.calculateChart(params);
+        const data = await CiganaInterpretations.buildFullReport(params, chart);
+        renderResults(data);
+      } catch (err) {
+        errorBox.textContent = err.message || "Não foi possível gerar o mapa.";
+        errorBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gerar Mapa Personalizado";
+      }
+    });
+
+    function renderResults(data) {
+      document.getElementById("res-title").textContent = `Mapa Astral de ${data.meta.name}`;
+      document.getElementById("res-meta").textContent =
+        `${data.meta.birth_date} • ${data.meta.birth_time} • ${data.meta.city} (${data.meta.tz}) • Casas: ${data.meta.houses_system}`;
+      document.getElementById("res-greeting").textContent = data.saudacao_genero || "";
+
+      const unknownBanner = document.getElementById("unknown-time-banner");
+      if (data.nota_hora_desconhecida) {
+        unknownBanner.textContent = data.nota_hora_desconhecida;
+        unknownBanner.style.display = "block";
+      } else {
+        unknownBanner.style.display = "none";
+      }
+
+      currentSvg = data.svg;
+      currentChartData = data;
+      currentShareText = data.share_text;
+      currentTherapistMarkdown = data.therapist_notes ? data.therapist_notes.markdown : "";
+      currentFileName = `mapa_astral_${data.meta.name.toLowerCase().replace(/\s+/g, "_")}.svg`;
+
+      const svgContainer = document.getElementById("svg-container");
+      svgContainer.innerHTML = data.svg;
+      attachSvgHover(svgContainer);
+
+      const pillarsEl = document.getElementById("pillars-container");
+      pillarsEl.innerHTML = data.pillars.map((p) => `
+        <div class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-title">${p.titulo}: ${p.signo}</span>
+            <span class="pillar-meta">${p.grau} • ${p.casa}</span>
+          </div>
+          <div style="font-size: 0.92rem;">${p.texto}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("elements-summary").textContent = data.elements.texto;
+      document.getElementById("elements-container").innerHTML = data.elements.items.map((el) => `
+        <div class="element-box">
+          <div style="display:flex; justify-content:space-between; font-weight:700;">
+            <span>${el.nome}</span>
+            <span>${el.pct}%</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width:${el.pct}%; background:${el.cor};"></div>
+          </div>
+          <div style="font-size:0.84rem; color:var(--muted);">${el.desc}</div>
+        </div>
+      `).join("");
+
+      const planetsCard = document.getElementById("planets-card");
+      const aspectsCard = document.getElementById("aspects-card");
+      if (data.tipo_mapa === "completo") {
+        planetsCard.style.display = "block";
+        aspectsCard.style.display = "block";
+        document.getElementById("planets-container").innerHTML = data.planets.map((pl) => `
+          <div class="planet-card">
+            <div class="planet-header">
+              <span class="planet-name">${pl.nome} em ${pl.signo}</span>
+              <span class="planet-pos">${pl.grau} (${pl.movimento})</span>
+            </div>
+            <div class="planet-role">${pl.papel} • ${pl.casa}</div>
+            <div style="font-size:0.9rem;">${pl.texto}</div>
+          </div>
+        `).join("");
+
+        document.getElementById("aspects-container").innerHTML = data.aspects.map((asp) => `
+          <div class="aspect-card ${asp.cor}">
+            <div style="font-weight:700; margin-bottom:0.2rem;">${asp.titulo}</div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:0.35rem;">
+              ${asp.natureza} • Orbe ${asp.orbe}
+            </div>
+            <div style="font-size:0.9rem;">${asp.explicacao}</div>
+          </div>
+        `).join("");
+      } else {
+        planetsCard.style.display = "none";
+        aspectsCard.style.display = "none";
+      }
+
+      if (data.previsao_2027 && data.previsao_2027.cards) {
+        document.getElementById("forecast-2027-sub").textContent = data.previsao_2027.resumo_ceu || "";
+        document.getElementById("forecast-2027-container").innerHTML = data.previsao_2027.cards.map((fc) => `
+          <div class="forecast-card">
+            <div class="forecast-title">${fc.icone} ${fc.area}</div>
+            <div style="font-size:0.8rem; color:var(--sage); font-weight:700; margin-bottom:0.45rem;">${fc.destaque}</div>
+            <div style="font-size:0.92rem;">${fc.texto}</div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("herbs-container").innerHTML = (data.prescricoes_ervas || []).map((h) => `
+        <div class="herb-card">
+          <div class="herb-title">${h.indicacao}</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-bottom:0.4rem;">Gatilho: ${h.gatilho}</div>
+          <div style="font-size:0.9rem; margin-bottom:0.4rem;"><strong>Diagnóstico energético:</strong> ${h.diagnostico}</div>
+          <div class="herb-tags">${h.ervas.map((e) => `<span class="herb-tag">${e}</span>`).join("")}</div>
+          <div style="font-size:0.88rem; color:var(--text);"><strong>Preparo:</strong> ${h.preparo}</div>
+        </div>
+      `).join("");
+
+      const therapistCard = document.getElementById("therapist-card");
+      if (data.therapist_notes && data.therapist_notes.pontos) {
+        document.getElementById("therapist-list").innerHTML = data.therapist_notes.pontos
+          .map((pt) => `<li style="margin-bottom:0.35rem;">${pt}</li>`)
+          .join("");
+        therapistCard.style.display = "block";
+      } else {
+        therapistCard.style.display = "none";
+      }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(data.share_text)}`;
+      const ctaText = `Olá Thayná (Cigana Faceira)! Gostaria de saber mais sobre o kit de banhos de ervas ou agendar uma consulta de Baralho Cigano para o mapa de ${data.meta.name}.`;
+      document.getElementById("btn-cta-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(ctaText)}`;
+      const mailSubject = `Mapa Astral Cigana Faceira — ${data.meta.name}`;
+      const mailBody = `${data.share_text}\n\nGerado em ${data.meta.birth_date} (${data.meta.birth_time} • ${data.meta.city}).`;
+      const mailUrl = `mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+      document.getElementById("btn-whatsapp").href = waUrl;
+      document.getElementById("btn-email").href = mailUrl;
+
+      resultsSection.style.display = "flex";
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("btn-pdf").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btn-svg").addEventListener("click", () => {
+      if (!currentSvg) return;
+      const blob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = currentFileName;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      if (!currentShareText) return;
+      try {
+        await navigator.clipboard.writeText(currentShareText);
+        showToast("Resumo copiado!");
+      } catch {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+    });
+
+    document.getElementById("btn-copy-therapist").addEventListener("click", async () => {
+      if (!currentTherapistMarkdown) return;
+      try {
+        await navigator.clipboard.writeText(currentTherapistMarkdown);
+        showToast("Cola da Terapeuta copiada!");
+      } catch {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+    });
+
+    const HOUSE_TOOLTIPS = {
+      "1": "Casa 1 (Identidade e Aparência): como você se apresenta ao mundo.",
+      "2": "Casa 2 (Dinheiro e Valores): recursos, finanças e talentos práticos.",
+      "3": "Casa 3 (Comunicação e Rotina): estudos, trocas diárias e deslocamentos.",
+      "4": "Casa 4 (Lar e Raízes): família, vida privada e base emocional.",
+      "5": "Casa 5 (Criatividade e Prazer): hobbies, romances e autoexpressão.",
+      "6": "Casa 6 (Trabalho e Saúde): rotina diária, hábitos e bem-estar.",
+      "7": "Casa 7 (Parcerias e Relacionamentos): casamento, sócios e acordos.",
+      "8": "Casa 8 (Transformações): mudanças profundas e recursos compartilhados.",
+      "9": "Casa 9 (Expansão e Filosofia): viagens longas, ensino e visão de mundo.",
+      "10": "Casa 10 (Carreira e Reputação): profissão, ambições e legado.",
+      "11": "Casa 11 (Amigos e Projetos): grupos, redes e planos de futuro.",
+      "12": "Casa 12 (Mundo Interior): introspecção, descanso e bastidores."
+    };
+
+    function findTooltipForNode(node) {
+      if (!currentChartData) return null;
+      let cur = node;
+      while (cur && cur.tagName && cur.tagName.toLowerCase() !== "svg") {
+        const text = (cur.textContent || "").trim();
+        const idOrClass = `${cur.id || ""} ${cur.getAttribute("class") || ""}`.toLowerCase();
+
+        for (const pl of currentChartData.planets) {
+          const enKey = pl.id.toLowerCase();
+          if (text === pl.nome || idOrClass.includes(enKey)) {
+            return {
+              title: `${pl.nome} em ${pl.signo} (${pl.grau})`,
+              body: `${pl.casa}. ${pl.pergunta}`
+            };
+          }
+        }
+
+        if (text === "Asc" || idOrClass.includes("ascendant")) {
+          const p = currentChartData.pillars[2];
+          if (p) return { title: `${p.titulo}: ${p.signo} (${p.grau})`, body: p.texto };
+        }
+        if (text === "MC" || idOrClass.includes("medium_coeli")) {
+          const p = currentChartData.pillars[3];
+          if (p) return { title: `${p.titulo}: ${p.signo} (${p.grau})`, body: p.texto };
+        }
+
+        const casaMatch = text.match(/Casa\s*(\d+)/i);
+        if (casaMatch && HOUSE_TOOLTIPS[casaMatch[1]]) {
+          return { title: `Casa ${casaMatch[1]}`, body: HOUSE_TOOLTIPS[casaMatch[1]] };
+        }
+
+        cur = cur.parentElement;
+      }
+      return null;
+    }
+
+    function attachSvgHover(container) {
+      const svg = container.querySelector("svg");
+      if (!svg) return;
+
+      svg.addEventListener("mousemove", (e) => {
+        const info = findTooltipForNode(e.target);
+        if (!info) {
+          svgTooltip.style.display = "none";
+          return;
+        }
+        svgTooltip.innerHTML = `<strong>${info.title}</strong>${info.body}`;
+        svgTooltip.style.display = "block";
+        const x = Math.min(e.clientX + 14, window.innerWidth - 320);
+        const y = Math.min(e.clientY + 14, window.innerHeight - 140);
+        svgTooltip.style.left = `${Math.max(10, x)}px`;
+        svgTooltip.style.top = `${Math.max(10, y)}px`;
+      });
+
+      svg.addEventListener("mouseleave", () => {
+        svgTooltip.style.display = "none";
+      });
+    }
+
+    function applyModalZoom() {
+      const svg = modalStage.querySelector("svg");
+      if (svg) {
+        svg.style.transform = `scale(${modalZoom})`;
+      }
+      zoomLabel.textContent = `${Math.round(modalZoom * 100)}%`;
+    }
+
+    function openSvgModal() {
+      if (!currentSvg) return;
+      modalZoom = 1;
+      modalStage.innerHTML = currentSvg;
+      document.getElementById("modal-title").textContent =
+        `Mandala de ${currentChartData?.meta?.name || "Mapa Natal"}`;
+      attachSvgHover(modalStage);
+      applyModalZoom();
+      svgModal.classList.add("open");
+    }
+
+    function closeSvgModal() {
+      svgModal.classList.remove("open");
+      svgTooltip.style.display = "none";
+    }
+
+    document.getElementById("btn-expand-svg").addEventListener("click", openSvgModal);
+    document.getElementById("svg-container").addEventListener("click", openSvgModal);
+    document.getElementById("modal-close").addEventListener("click", closeSvgModal);
+    document.getElementById("zoom-in").addEventListener("click", () => {
+      modalZoom = Math.min(2.5, modalZoom + 0.25);
+      applyModalZoom();
+    });
+    document.getElementById("zoom-out").addEventListener("click", () => {
+      modalZoom = Math.max(0.75, modalZoom - 0.25);
+      applyModalZoom();
+    });
+    document.getElementById("zoom-reset").addEventListener("click", () => {
+      modalZoom = 1;
+      applyModalZoom();
+    });
+
+    svgModal.addEventListener("click", (e) => {
+      if (e.target === svgModal) closeSvgModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && svgModal.classList.contains("open")) {
+        closeSvgModal();
+      }
+    });
+  </script>
+</body>
+</html>
